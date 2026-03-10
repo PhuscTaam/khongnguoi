@@ -943,6 +943,63 @@ const AboutSecurities = () => {
   );
 };
 
+const QRCodeSection = () => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="mb-12 p-8 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center text-center relative overflow-hidden group"
+    >
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-gold/5 to-transparent pointer-events-none" />
+      
+      <h3 className="text-brand-paper font-serif text-2xl mb-2 relative z-10">
+        Giới thiệu mở tài khoản bằng mã QR/Link
+      </h3>
+      <p className="text-brand-paper/60 text-sm mb-8 relative z-10">
+        Mã giới thiệu của Quý khách: <span className="text-brand-gold font-bold">BUIO</span>
+      </p>
+      
+      <div className="relative mb-6 group-hover:scale-105 transition-transform duration-500">
+        <div className="absolute -inset-4 bg-brand-gold/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="w-48 h-48 bg-white p-3 rounded-2xl shadow-2xl relative z-10">
+          <img 
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://openaccount.vps.com.vn/oav3/linktosmo/?MKTID=BUIO" 
+            alt="QR mở tài khoản" 
+            className="w-full h-full"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      </div>
+      
+      <p className="text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-8 relative z-10">
+        QR mở tài khoản
+      </p>
+      
+      <div className="grid grid-cols-3 gap-8 w-full max-w-sm relative z-10">
+        <button className="flex flex-col items-center gap-2 group/btn">
+          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-brand-paper group-hover/btn:bg-brand-gold group-hover/btn:text-brand-dark transition-all">
+            <Users size={20} />
+          </div>
+          <span className="text-[10px] text-brand-paper/40 font-bold uppercase tracking-wider">Chia sẻ</span>
+        </button>
+        <button className="flex flex-col items-center gap-2 group/btn">
+          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-brand-paper group-hover/btn:bg-brand-gold group-hover/btn:text-brand-dark transition-all">
+            <TrendingUp size={20} />
+          </div>
+          <span className="text-[10px] text-brand-paper/40 font-bold uppercase tracking-wider">Tải QR</span>
+        </button>
+        <button className="flex flex-col items-center gap-2 group/btn">
+          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-brand-paper group-hover/btn:bg-brand-gold group-hover/btn:text-brand-dark transition-all">
+            <FileText size={20} />
+          </div>
+          <span className="text-[10px] text-brand-paper/40 font-bold uppercase tracking-wider">Sao chép Link</span>
+        </button>
+      </div>
+    </motion.div>
+  );
+};
+
 const Community = () => {
   const [formData, setFormData] = useState({ name: '', phone: '', service: 'Mở tài khoản VPS' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -1094,6 +1151,8 @@ const Community = () => {
             Tham gia cộng đồng để nhận tín hiệu giao dịch sớm nhất, phân tích chuyên sâu và hỗ trợ trực tiếp từ đội ngũ chuyên gia.
           </motion.p>
         </div>
+
+        <QRCodeSection />
 
         <div className="space-y-4">
           {links.map((link, idx) => (
