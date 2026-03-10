@@ -528,8 +528,8 @@ const Hero = () => {
             </div>
             <div className="w-px h-8 bg-brand-dark/10" />
             <div className="flex flex-col">
-              <span className="text-2xl font-serif font-bold">5+</span>
-              <span className="text-[10px] uppercase tracking-widest text-brand-dark/60">Năm kinh nghiệm</span>
+              <span className="text-2xl font-serif font-bold">8+</span>
+              <span className="text-[10px] uppercase tracking-widest text-brand-dark/60">Năm lăn lộn</span>
             </div>
           </div>
         </motion.div>
